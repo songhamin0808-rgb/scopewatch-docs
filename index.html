@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScopeWatch for Jira — Documentation &amp; User Guide</title>
+  <meta name="description" content="Official user guide and documentation for ScopeWatch for Jira — a Zero-Egress, Runs on Atlassian Forge app for tracking sprint scope creep, story point changes, and overdue issues." />
+  <style>
+    :root {
+      --bg: #f7f8f9;
+      --surface: #ffffff;
+      --text: #172b4d;
+      --text-subtle: #44546f;
+      --border: #dfe1e6;
+      --primary: #0c66e4;
+      --primary-hover: #0055cc;
+      --badge-bg: #e9f2ff;
+      --badge-text: #0055cc;
+      --success-bg: #dcfff1;
+      --success-text: #216e4e;
+      --warn-bg: #fff7d6;
+      --warn-text: #7f5f01;
+      --code-bg: #f1f2f4;
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text-subtle);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    nav a:hover, nav a.active {
+      color: var(--primary);
+    }
+    main {
+      max-width: 960px;
+      margin: 32px auto 64px;
+      padding: 0 24px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      margin-bottom: 28px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+    .badge.green {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      line-height: 1.25;
+    }
+    .lead {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--text-subtle);
+      max-width: 720px;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.05rem;
+    }
+    p { margin: 0 0 12px; color: var(--text-subtle); }
+    ul, ol { margin: 0 0 14px; padding-left: 22px; color: var(--text-subtle); }
+    li { margin-bottom: 6px; }
+    strong { color: var(--text); }
+    code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      color: var(--text);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: #fafbfc;
+    }
+    .card h3 { margin-top: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.93rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #fafbfc;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .callout {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      padding: 14px 16px;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      margin-top: 14px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px;
+      text-align: center;
+      color: var(--text-subtle);
+      font-size: 0.88rem;
+    }
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" fill="#0C66E4" />
+          <circle cx="12" cy="12" r="6" stroke="#FFFFFF" stroke-width="1.8" />
+          <circle cx="12" cy="12" r="2.2" fill="#FFFFFF" />
+          <path d="M12 4.5V6.5M12 17.5V19.5M4.5 12H6.5M17.5 12H19.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="16.5" cy="7.5" r="2.2" fill="#FFAB00" stroke="#0C66E4" stroke-width="1" />
+        </svg>
+        <span>ScopeWatch for Jira</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html" class="active">User Guide</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="badges">
+        <span class="badge green">Runs on Atlassian</span>
+        <span class="badge">100% Native Forge UI Kit</span>
+        <span class="badge">Zero-Egress Architecture</span>
+        <span class="badge">Read-Only Jira Permissions</span>
+      </div>
+      <h1>ScopeWatch for Jira — User Guide</h1>
+      <p class="lead">
+        Automatically detect late-added issues (Scope Creep), mid-sprint Story Point changes, and overdue unresolved issues directly inside your active Jira Scrum sprints—with zero external servers and zero data leaving Atlassian Cloud.
+      </p>
+    </div>
+
+    <section>
+      <h2>1. Core Capabilities</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Scope Creep Detection</h3>
+          <p>Flags issues added to an active sprint after its official <code>startDate</code>, including both issues moved from the backlog and issues created directly inside the active sprint.</p>
+        </div>
+        <div class="card">
+          <h3>Story Point Churn</h3>
+          <p>Tracks post-start estimate revisions (e.g., <code>3 &rarr; 8 (+5)</code>) across both Company-managed (<em>Story Points</em>) and Team-managed (<em>Story point estimate</em>) projects.</p>
+        </div>
+        <div class="card">
+          <h3>Overdue Issue Alerts</h3>
+          <p>Highlights unresolved sprint issues whose Due Date has passed in the viewer's local calendar date. Completed (<em>Done</em>) issues are automatically excluded.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Where to Find ScopeWatch in Jira</h2>
+      <h3>A. Project Page Dashboard (<code>ScopeWatch</code> Tab)</h3>
+      <ol>
+        <li>Open any Jira Software Scrum project.</li>
+        <li>Click <strong>ScopeWatch</strong> in the project navigation sidebar or horizontal app tabs.</li>
+        <li>Use the top selectors to switch between multiple Scrum boards or parallel active sprints.</li>
+        <li>Review the 4 KPI summary cards (Scope Creep, Story Points Changed, Overdue Issues, Scope Stability %), the Story Points breakdown chart, and the filterable, sortable alert table.</li>
+      </ol>
+
+      <h3>B. Issue View Sidebar (<code>ScopeWatch</code> Context Panel)</h3>
+      <ol>
+        <li>Open any Jira issue.</li>
+        <li>Locate the collapsible <strong>ScopeWatch</strong> panel on the right-hand sidebar (automatically visible to all users with Browse Project permission—no Edit Issue permission required).</li>
+        <li>View the issue's individual scope status alongside a compact health snapshot of its active sprint.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>3. Project Administrator Settings</h2>
+      <p>Users with the Jira <strong>Administer Projects</strong> permission see a <strong>Settings</strong> button in the top-right corner of the ScopeWatch Project Page. Settings are stored per project in Atlassian-hosted Forge Storage (Zero-PII):</p>
+      <ul>
+        <li><strong>Sprint Start Grace Period:</strong> Choose <code>0 minutes</code> (immediate detection), <code>1 hour</code>, or <code>24 hours</code> after sprint start so routine sprint-planning cleanup is not flagged as scope creep.</li>
+        <li><strong>Story Points Field Override:</strong> Defaults to <em>Auto-detect</em> (supports standard Company-managed and Team-managed fields). Admins may override this with any custom numeric Jira field.</li>
+        <li><strong>Include Sub-tasks:</strong> Disabled by default so Story/Task-level commitments stay clean; enable if your team tracks sprint scope at the sub-task level.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Security, Permissions &amp; Zero-Egress Architecture</h2>
+      <p>ScopeWatch is built 100% on Atlassian Forge Cloud with <strong>zero external backend servers</strong> and <strong>zero outbound network egress</strong>. Every Jira API call runs using the signed-in user's permissions (<code>asUser()</code>), ensuring Jira Project Permissions and Issue Security Levels are always enforced.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>OAuth 2.0 Scope</th>
+            <th>Access Type</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>read:jira-work</code></td>
+            <td>Read-only</td>
+            <td>Read active sprint issues, bulk changelogs, field metadata, and project admin permission status.</td>
+          </tr>
+          <tr>
+            <td><code>read:project:jira</code></td>
+            <td>Read-only</td>
+            <td>Identify Scrum boards linked to the current project.</td>
+          </tr>
+          <tr>
+            <td><code>read:board-scope:jira-software</code></td>
+            <td>Read-only</td>
+            <td>List Scrum boards available to the current user.</td>
+          </tr>
+          <tr>
+            <td><code>read:sprint:jira-software</code></td>
+            <td>Read-only</td>
+            <td>Retrieve active sprints and official sprint start/end timestamps.</td>
+          </tr>
+          <tr>
+            <td><code>storage:app</code></td>
+            <td>Forge Storage</td>
+            <td>Store non-PII project settings (grace period, Story Points field ID, sub-task toggle).</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>ScopeWatch requests <strong>zero Jira write permissions</strong> and never modifies your Jira issues, boards, or sprints.</p>
+    </section>
+
+    <section>
+      <h2>5. Troubleshooting &amp; FAQ</h2>
+      <h3>"No Scrum boards found for this project"</h3>
+      <p>ScopeWatch monitors active Scrum sprints. Kanban, Jira Work Management, and Jira Service Management projects without a Scrum board display this notice automatically.</p>
+
+      <h3>"Story Points field not detected"</h3>
+      <p>If your site uses a renamed or custom estimation field, ask a Jira Project Administrator to click <strong>Settings</strong> on the ScopeWatch Project Page and select your numeric Story Points field.</p>
+
+      <h3>"Active ScopeWatch subscription required"</h3>
+      <p>ScopeWatch is a Paid via Atlassian Marketplace app. If your 30-day free trial or subscription has expired, a Jira administrator can activate or renew the license under <strong>Apps &rarr; Manage apps</strong>.</p>
+
+      <div class="callout">
+        <strong>Need help?</strong> Contact our support team at <a href="mailto:songhamin0808@gmail.com">songhamin0808@gmail.com</a>. We respond to all support inquiries within 2 business days.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      &copy; 2026 ScopeWatch for Jira. Built exclusively on Atlassian Forge.<br />
+      <a href="index.html">User Guide</a> &middot;
+      <a href="privacy.html">Privacy Policy</a> &middot;
+      <a href="terms.html">Terms of Service</a> &middot;
+      <a href="mailto:songhamin0808@gmail.com">songhamin0808@gmail.com</a>
+    </p>
+  </footer>
+</body>
+</html>
